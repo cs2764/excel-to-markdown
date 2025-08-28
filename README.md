@@ -1,8 +1,16 @@
 # Excel to Markdown Converter
 
-[中文](#中文) | English
+[中文](#中文) | English | [📖 Documentation](DOCUMENTATION.md) | [🚀 Deployment Guide](deployment.txt)
 
 A powerful and user-friendly web application that converts Excel (.xlsx) files to Markdown table format. Built with pure HTML, CSS, and JavaScript - no server required!
+
+## ⭐ Latest Updates (v1.1.0)
+
+- **Enhanced Preview**: Increased preview height to 600px for better data viewing
+- **Checkbox Row Selection**: Intuitive multi-row selection with checkboxes
+- **Improved Layout**: Vertical stacking layout for markdown output with full-width preview
+- **Fixed Column Widths**: Consistent 200px column widths for better table formatting
+- **Simplified Controls**: Streamlined interface with fewer redundant buttons
 
 ## 🚀 Features
 
@@ -28,10 +36,11 @@ Open `index.html` in your browser to start using the application immediately!
    - Choose column, operator (contains, equals, greater than, etc.)
    - Set filter value and logic (AND/OR for multiple filters)
    - Click "Apply Filters" to update preview
-5. **Select Cells**: 
+5. **Select Data**: 
+   - Use checkboxes on the left to select entire rows
    - Hold Alt/Shift and drag to select specific cell ranges
    - Click individual cells to copy values
-   - Use "Select All Visible Data" for bulk selection
+   - If no data is selected, all filtered data will be exported
 6. **Generate Markdown**: Click "Generate Markdown" to create your table
 7. **Export**: Copy to clipboard or download as .md file
 
@@ -50,6 +59,10 @@ excel-to-markdown/
 ├── index.html          # Main application page
 ├── app.js             # Core application logic
 ├── styles.css         # Application styles
+├── deployment.txt     # Deployment instructions
+├── DOCUMENTATION.md   # System documentation
+├── CHANGELOG.md       # Version history
+├── LICENSE            # MIT license
 ├── libs/              # External libraries
 │   ├── marked.min.js  # Markdown parser
 │   └── xlsx.min.js    # Excel parser
@@ -79,7 +92,17 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 # 中文
 
+[English](#excel-to-markdown-converter) | 中文 | [📖 系统文档](DOCUMENTATION.md) | [🚀 部署指南](deployment.txt)
+
 一个功能强大且易于使用的Web应用程序，可将Excel（.xlsx）文件转换为Markdown表格格式。使用纯HTML、CSS和JavaScript构建 - 无需服务器！
+
+## ⭐ 最新更新 (v1.1.0)
+
+- **增强预览**: 将预览高度增加到600px，提供更好的数据查看体验
+- **复选框行选择**: 使用复选框进行直观的多行选择
+- **改进布局**: Markdown输出采用垂直堆叠布局，全宽预览
+- **固定列宽**: 一致的200px列宽，实现更好的表格格式
+- **简化控制**: 精简界面，减少冗余按钮
 
 ## 🚀 功能特性
 
@@ -105,10 +128,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
    - 选择列、操作符（包含、等于、大于等）
    - 设置筛选值和逻辑（多个筛选器的AND/OR）
    - 点击"应用筛选器"更新预览
-5. **选择单元格**：
+5. **选择数据**：
+   - 使用左侧复选框选择整行数据
    - 按住Alt/Shift并拖拽选择特定单元格范围
    - 点击单个单元格复制值
-   - 使用"选择所有可见数据"进行批量选择
+   - 如果未选择数据，将默认导出所有筛选后的数据
 6. **生成Markdown**：点击"生成Markdown"创建表格
 7. **导出**：复制到剪贴板或下载为.md文件
 
@@ -127,6 +151,10 @@ excel-to-markdown/
 ├── index.html          # 主应用页面
 ├── app.js             # 核心应用逻辑
 ├── styles.css         # 应用样式
+├── deployment.txt     # 部署说明
+├── DOCUMENTATION.md   # 系统文档
+├── CHANGELOG.md       # 版本历史
+├── LICENSE            # MIT许可证
 ├── libs/              # 外部库
 │   ├── marked.min.js  # Markdown解析器
 │   └── xlsx.min.js    # Excel解析器

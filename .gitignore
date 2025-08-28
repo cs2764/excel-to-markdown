@@ -79,3 +79,33 @@ jspm_packages/
 
 # Claude Code settings
 .claude/
+
+# User-generated files and sensitive data (keep locally)
+# 用户生成的文件和敏感数据（保留在本地）
+
+# Excel files used for testing
+# 用于测试的Excel文件
+*.xlsx
+*.xls
+
+# User data directories
+# 用户数据目录
+user-data/
+uploads/
+exports/
+downloads/
+output/
+
+# User settings and preferences
+# 用户设置和偏好
+user-settings.json
+config.json
+preferences.json
+local-config.*
+
+# Backup files
+# 备份文件
+*.bak
+*.backup
+backup/
+*.md.backup

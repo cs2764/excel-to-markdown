@@ -8,6 +8,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 格式基于[Keep a Changelog](https://keepachangelog.com/en/1.0.0/)，项目遵循[语义化版本](https://semver.org/spec/v2.0.0.html)。
 
+## [1.1.0] - 2025-08-28
+
+### Added | 新增功能
+- **Enhanced Data Preview** | **增强数据预览**
+  - Increased preview height from 400px to 600px for better viewing | 将预览高度从400px增加到600px以获得更好的查看效果
+  - Added checkbox-based row selection for intuitive multi-row selection | 添加基于复选框的行选择，实现直观的多行选择
+  - Fixed column widths at 200px for consistent table layout | 将列宽固定为200px，实现一致的表格布局
+
+- **Improved User Interface** | **改进用户界面**
+  - Restructured markdown output layout to vertical stacking instead of side-by-side | 将markdown输出布局重构为垂直堆叠而非并排显示
+  - Enhanced markdown preview with full-width layout and better column spacing | 增强markdown预览，采用全宽布局和更好的列间距
+  - Simplified selection controls by removing redundant buttons | 通过删除冗余按钮简化选择控件
+
+- **Better Selection System** | **更好的选择系统**
+  - Replaced Alt+Click row selection with user-friendly checkboxes | 用用户友好的复选框替代Alt+Click行选择
+  - Added automatic clearing of checkbox selections when cell selection starts | 在开始单元格选择时自动清除复选框选择
+  - Updated instructions to clarify default export behavior when no data is selected | 更新说明以阐明未选择数据时的默认导出行为
+
+### Improved | 改进功能
+- Better table layout consistency across preview and output sections | 改进预览和输出部分的表格布局一致性
+- Enhanced visual feedback for selection states | 增强选择状态的视觉反馈
+- Streamlined user workflow with fewer redundant options | 简化用户工作流程，减少冗余选项
+
 ## [1.0.0] - 2025-01-28
 
 ### Added | 新增功能

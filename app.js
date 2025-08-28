@@ -24,6 +24,7 @@ class ExcelToMarkdownConverter {
         
         // Selection state for drag selection
         this.selectedCells = new Set();
+        this.selectedRows = new Set();
         this.selectionStart = null;
         this.selectionEnd = null;
         this.isSelecting = false;
@@ -52,7 +53,6 @@ class ExcelToMarkdownConverter {
         
         // Cell selection controls
         const clearSelectionBtn = document.getElementById('clearSelectionBtn');
-        const selectAllDataBtn = document.getElementById('selectAllDataBtn');
         
         // Main function buttons
         const convertBtn = document.getElementById('convertBtn');
@@ -92,7 +92,6 @@ class ExcelToMarkdownConverter {
         
         // Cell selection controls
         clearSelectionBtn.addEventListener('click', () => this.clearSelection());
-        selectAllDataBtn.addEventListener('click', () => this.selectAllData());
         
         // Main functions
         convertBtn.addEventListener('click', () => this.generateMarkdown());
@@ -182,6 +181,7 @@ class ExcelToMarkdownConverter {
         document.getElementById('filterSection').style.display = 'block';
         document.getElementById('selectionSection').style.display = 'block';
         document.getElementById('controlsSection').style.display = 'block';
+        document.getElementById('outputSection').style.display = 'block';
         
         // Automatically select first sheet
         this.handleSheetChange();
@@ -239,6 +239,7 @@ class ExcelToMarkdownConverter {
             checkbox.checked = true;
             checkbox.addEventListener('change', (e) => {
                 this.selectedColumns[index] = e.target.checked;
+                this.applyFilters(); // Update preview when columns are toggled
             });
             
             const label = document.createElement('label');
@@ -294,7 +295,7 @@ class ExcelToMarkdownConverter {
         let data = this.originalData;
         if (!data || data.length === 0) return;
         
-        // Step 1: Apply column filtering (hide columns)
+        // Get selected column indices for final display
         const selectedColumnIndices = this.selectedColumns
             .map((selected, index) => selected ? index : -1)
             .filter(index => index !== -1);
@@ -305,26 +306,27 @@ class ExcelToMarkdownConverter {
             return;
         }
         
-        // Filter columns
-        let columnFilteredData = data.map(row => 
-            selectedColumnIndices.map(colIndex => row[colIndex] || '')
-        );
-        
-        // Step 2: Apply row filtering 
+        // Step 1: Apply row filtering on original data (before column filtering)
+        let rowFilteredData = data;
         if (this.filters.length > 0) {
-            const headers = columnFilteredData[0] || [];
-            const dataRows = columnFilteredData.slice(1);
+            const headers = data[0] || [];
+            const dataRows = data.slice(1);
             
             const filteredRows = dataRows.filter(row => {
                 return this.filterLogic === 'AND' 
-                    ? this.filters.every(filter => this.evaluateFilter(row, filter, selectedColumnIndices))
-                    : this.filters.some(filter => this.evaluateFilter(row, filter, selectedColumnIndices));
+                    ? this.filters.every(filter => this.evaluateFilterOnOriginalData(row, filter))
+                    : this.filters.some(filter => this.evaluateFilterOnOriginalData(row, filter));
             });
             
-            this.filteredData = [headers, ...filteredRows];
-        } else {
-            this.filteredData = columnFilteredData;
+            rowFilteredData = [headers, ...filteredRows];
         }
+        
+        // Step 2: Apply column filtering (hide unwanted columns)
+        let columnFilteredData = rowFilteredData.map(row => 
+            selectedColumnIndices.map(colIndex => row[colIndex] || '')
+        );
+        
+        this.filteredData = columnFilteredData;
         
         // Update display
         this.displayPreview();
@@ -470,6 +472,33 @@ class ExcelToMarkdownConverter {
         }
     }
     
+    // Evaluate single filter condition on original data (before column filtering)
+    evaluateFilterOnOriginalData(row, filter) {
+        const cellValue = row[filter.column];
+        const filterValue = filter.value;
+        
+        // Handle empty cell checks
+        if (filter.operator === 'empty') return !cellValue || cellValue === '';
+        if (filter.operator === 'notempty') return !!(cellValue && cellValue !== '');
+        
+        if (!cellValue) return false;
+        
+        const cellStr = String(cellValue).toLowerCase();
+        const filterStr = String(filterValue).toLowerCase();
+        
+        switch (filter.operator) {
+            case 'equals': return cellStr === filterStr;
+            case 'contains': return cellStr.includes(filterStr);
+            case 'startswith': return cellStr.startsWith(filterStr);
+            case 'endswith': return cellStr.endsWith(filterStr);
+            case 'gt': return this.compareNumeric(cellValue, filterValue, '>');
+            case 'lt': return this.compareNumeric(cellValue, filterValue, '<');
+            case 'gte': return this.compareNumeric(cellValue, filterValue, '>=');
+            case 'lte': return this.compareNumeric(cellValue, filterValue, '<=');
+            default: return false;
+        }
+    }
+    
     // Compare numeric values
     compareNumeric(cellValue, filterValue, operator) {
         const numCell = parseFloat(cellValue);
@@ -518,11 +547,20 @@ class ExcelToMarkdownConverter {
         const thead = document.createElement('thead');
         const headerRow = document.createElement('tr');
         
+        // Add checkbox header as first column
+        const checkboxHeader = document.createElement('th');
+        checkboxHeader.className = 'row-checkbox-header';
+        checkboxHeader.innerHTML = '☑';
+        checkboxHeader.title = 'Select rows';
+        headerRow.appendChild(checkboxHeader);
+        
         const headers = dataToShow[0] || [];
         
         headers.forEach((header, index) => {
             const th = document.createElement('th');
-            th.textContent = header || `Column ${index + 1}`;
+            const headerText = header || `Column ${index + 1}`;
+            th.textContent = headerText;
+            th.title = headerText; // Show full header text on hover
             th.dataset.row = '0';
             th.dataset.col = index.toString();
             headerRow.appendChild(th);
@@ -539,10 +577,31 @@ class ExcelToMarkdownConverter {
         const previewRows = dataToShow.slice(1, maxRows);
         previewRows.forEach((row, rowIndex) => {
             const tr = document.createElement('tr');
+            tr.dataset.rowIndex = (rowIndex + 1).toString();
+            tr.classList.add('selectable-row');
+            
+            // Add checkbox cell as first column
+            const checkboxCell = document.createElement('td');
+            checkboxCell.className = 'row-checkbox-cell';
+            
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'row-checkbox';
+            checkbox.dataset.rowIndex = (rowIndex + 1).toString();
+            
+            // Add event listener for checkbox selection
+            checkbox.addEventListener('change', (e) => {
+                this.handleCheckboxRowSelection(rowIndex + 1, e.target.checked);
+            });
+            
+            checkboxCell.appendChild(checkbox);
+            tr.appendChild(checkboxCell);
             
             headers.forEach((_, colIndex) => {
                 const td = document.createElement('td');
-                td.textContent = row[colIndex] || '';
+                const cellValue = row[colIndex] || '';
+                td.textContent = cellValue;
+                td.title = cellValue; // Show full text on hover
                 td.dataset.row = (rowIndex + 1).toString();
                 td.dataset.col = colIndex.toString();
                 td.classList.add('selectable-cell');
@@ -563,22 +622,52 @@ class ExcelToMarkdownConverter {
         // Show preview area
         document.getElementById('previewSection').style.display = 'block';
         
-        // Show data statistics
+        // Update row count display
         const originalRowCount = this.originalData ? this.originalData.length - 1 : 0;
         const filteredRowCount = dataToShow.length - 1;
         const displayedRowCount = Math.min(50, filteredRowCount);
         
+        const rowCountInfo = document.getElementById('rowCountInfo');
         if (this.filters.length > 0 || this.selectedColumns.some(selected => !selected)) {
-            this.showMessage(`Showing ${displayedRowCount} of ${filteredRowCount} filtered rows (${originalRowCount} total rows)`, 'info');
+            rowCountInfo.textContent = `${displayedRowCount} of ${filteredRowCount} filtered rows (${originalRowCount} total)`;
+            this.showMessage(`Applied filters showing ${filteredRowCount} of ${originalRowCount} rows`, 'info');
         } else if (dataToShow.length > 51) {
+            rowCountInfo.textContent = `${displayedRowCount} of ${filteredRowCount} rows (preview limit)`;
             this.showMessage(`Showing first 50 rows preview, total ${filteredRowCount} rows of data`, 'info');
+        } else {
+            rowCountInfo.textContent = `${filteredRowCount} rows total`;
         }
     }
     
     // Clear all selections
     clearSelection() {
         this.selectedCells.clear();
+        this.selectedRows.clear();
         this.updateCellDisplay();
+    }
+    
+    // Reset all selections including column selections
+    resetAllSelections() {
+        // Clear cell and row selections
+        this.selectedCells.clear();
+        this.selectedRows.clear();
+        
+        // Reset all columns to selected state
+        if (this.selectedColumns && this.selectedColumns.length > 0) {
+            this.selectedColumns.fill(true);
+            
+            // Update column checkboxes
+            const checkboxes = document.querySelectorAll('#columnSelector input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = true;
+            });
+            
+            this.updateColumnInfo();
+            this.applyFilters(); // Refresh preview with all columns
+        }
+        
+        this.updateCellDisplay();
+        this.showMessage('All selections have been reset', 'info');
     }
     
     // Select all visible data cells (preview only - limited to 50 rows)
@@ -619,6 +708,87 @@ class ExcelToMarkdownConverter {
         
         // Don't update cell display as it would be too slow for large datasets
         // The selection will be used directly for markdown generation
+    }
+    
+    // Handle row selection with Shift support for range selection
+    handleRowSelection(rowIndex, isShiftPressed) {
+        const dataToShow = this.filteredData || this.currentData;
+        if (!dataToShow || dataToShow.length === 0) return;
+        
+        const headers = dataToShow[0] || [];
+        
+        if (isShiftPressed && this.selectedRows.size > 0) {
+            // Range selection: select all rows between last selected and current
+            const selectedRowsArray = Array.from(this.selectedRows).map(r => parseInt(r));
+            const lastSelectedRow = Math.max(...selectedRowsArray);
+            const startRow = Math.min(lastSelectedRow, rowIndex);
+            const endRow = Math.max(lastSelectedRow, rowIndex);
+            
+            // Clear current selection and select range
+            this.selectedCells.clear();
+            this.selectedRows.clear();
+            
+            for (let row = startRow; row <= endRow; row++) {
+                this.selectedRows.add(row.toString());
+                // Also add individual cells for this row
+                for (let col = 0; col < headers.length; col++) {
+                    this.addCellToSelection(row, col);
+                }
+            }
+        } else {
+            // Single row selection
+            if (this.selectedRows.has(rowIndex.toString())) {
+                // Deselect row
+                this.selectedRows.delete(rowIndex.toString());
+                // Remove cells from this row
+                for (let col = 0; col < headers.length; col++) {
+                    this.selectedCells.delete(`${rowIndex}-${col}`);
+                }
+            } else {
+                // Select row
+                this.selectedRows.add(rowIndex.toString());
+                // Add cells from this row
+                for (let col = 0; col < headers.length; col++) {
+                    this.addCellToSelection(rowIndex, col);
+                }
+            }
+        }
+        
+        this.updateCellDisplay();
+    }
+    
+    // Handle checkbox-based row selection
+    handleCheckboxRowSelection(rowIndex, isChecked) {
+        const dataToShow = this.filteredData || this.currentData;
+        if (!dataToShow || dataToShow.length === 0) return;
+        
+        const headers = dataToShow[0] || [];
+        
+        if (isChecked) {
+            // Select row
+            this.selectedRows.add(rowIndex.toString());
+            // Add cells from this row
+            for (let col = 0; col < headers.length; col++) {
+                this.addCellToSelection(rowIndex, col);
+            }
+        } else {
+            // Deselect row
+            this.selectedRows.delete(rowIndex.toString());
+            // Remove cells from this row
+            for (let col = 0; col < headers.length; col++) {
+                this.selectedCells.delete(`${rowIndex}-${col}`);
+            }
+        }
+        
+        this.updateCellDisplay();
+    }
+    
+    // Clear all row checkboxes visually
+    clearRowCheckboxes() {
+        const checkboxes = document.querySelectorAll('.row-checkbox');
+        checkboxes.forEach(checkbox => {
+            checkbox.checked = false;
+        });
     }
     
     // Check if a cell is in selection
@@ -713,7 +883,14 @@ class ExcelToMarkdownConverter {
         // Clear previous selection unless Ctrl is held
         if (!e.ctrlKey) {
             this.clearSelection();
+        } else {
+            // When using Ctrl for multi-selection, always clear row selections 
+            // to prevent conflict between row and cell selection
+            this.selectedRows.clear();
         }
+        
+        // Always clear checkbox selections when cell selection starts
+        this.clearRowCheckboxes();
         
         // Add current cell to selection
         this.addCellToSelection(row, col);
@@ -929,6 +1106,7 @@ class ExcelToMarkdownConverter {
         this.filterLogic = 'AND';
         this.filterId = 0;
         this.selectedCells.clear();
+        this.selectedRows.clear();
         this.selectionStart = null;
         this.selectionEnd = null;
         this.isSelecting = false;

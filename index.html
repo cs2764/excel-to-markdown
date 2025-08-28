@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Excel to Markdown Converter v1.0.0</title>
+    <title>Excel to Markdown Converter v1.1.0</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -74,18 +74,20 @@
                 <h3>Cell Selection</h3>
                 <div class="selection-controls">
                     <button id="clearSelectionBtn" class="btn btn-secondary">Clear Selection</button>
-                    <button id="selectAllDataBtn" class="btn btn-secondary">Select All Visible Data</button>
                     <span id="selectionInfo" class="selection-info">No cells selected</span>
                 </div>
                 <p class="selection-instructions">
-                    📌 <strong>Instructions:</strong> Hold Alt/Shift + drag to select multiple cells like Excel. Click/double-click to copy cell values. Hold Ctrl to add multiple selections.
+                    📌 <strong>Instructions:</strong> Hold Alt/Shift + drag to select specific cells. Use checkboxes on the left to select entire rows. Hold Ctrl to add multiple cell selections. <strong>If no data is selected, all filtered data will be exported by default.</strong>
                 </p>
             </section>
 
             <!-- 数据预览区域 -->
             <section class="preview-section" id="previewSection" style="display: none;">
                 <h3>Data Preview</h3>
-                <p class="usage-tips">👀 Shows first 50 rows of filtered data. The final Markdown export will include all filtered data.</p>
+                <div class="preview-header">
+                    <p class="usage-tips">👀 Shows first 50 rows of filtered data. The final Markdown export will include all filtered data.</p>
+                    <div id="rowCountInfo" class="row-count-info"></div>
+                </div>
                 <div class="table-container">
                     <table id="previewTable" class="preview-table">
                         <!-- 动态填充数据表格 -->
@@ -95,7 +97,10 @@
 
             <!-- Markdown 输出区域 -->
             <section class="output-section" id="outputSection" style="display: none;">
-                <h3>Markdown Output</h3>
+                <div class="section-header">
+                    <h3>Markdown Output</h3>
+                    <button id="convertBtn" class="btn btn-primary">Generate Markdown</button>
+                </div>
                 <div class="output-container">
                     <div class="output-panel">
                         <h4>Markdown Source</h4>
@@ -115,7 +120,6 @@
             <!-- 控制按钮区域 -->
             <section class="controls-section" id="controlsSection" style="display: none;">
                 <div class="controls">
-                    <button id="convertBtn" class="btn btn-primary">Generate Markdown</button>
                     <button id="resetBtn" class="btn btn-secondary">Reset</button>
                 </div>
             </section>
