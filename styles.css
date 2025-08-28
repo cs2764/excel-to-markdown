@@ -1,0 +1,567 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+header p {
+    color: #7f8c8d;
+    font-size: 1.1em;
+}
+
+/* 主要内容区域 */
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Usage tips styles */
+.usage-tips {
+    margin: 5px 0 15px 0;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-left: 3px solid #007bff;
+    color: #6c757d;
+    font-size: 14px;
+    line-height: 1.4;
+    border-radius: 0 4px 4px 0;
+}
+
+/* 文件上传区域 */
+.upload-area {
+    text-align: center;
+    padding: 60px 20px;
+    border: 3px dashed #3498db;
+    border-radius: 10px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover,
+.upload-area.drag-over {
+    border-color: #2980b9;
+    background: #e3f2fd;
+}
+
+.upload-icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+}
+
+.upload-area h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.upload-area p {
+    color: #7f8c8d;
+    margin-bottom: 20px;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+}
+
+.btn-secondary {
+    background: #95a5a6;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+}
+
+.btn-success {
+    background: #27ae60;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #229954;
+}
+
+.btn-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-info:hover {
+    background: #138496;
+}
+
+/* 表单控件样式 */
+.control-group {
+    margin-bottom: 20px;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.form-control {
+    width: 200px;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* Column selection info */
+.column-info {
+    padding: 8px 15px;
+    background: #e8f5e8;
+    border: 1px solid #c3e6c3;
+    border-radius: 4px;
+    font-weight: 500;
+    color: #2c5530;
+    font-size: 14px;
+}
+
+/* Filter controls and components */
+.filter-controls {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-info {
+    padding: 8px 15px;
+    background: #fff3e0;
+    border: 1px solid #ffcc80;
+    border-radius: 4px;
+    font-weight: 500;
+    color: #e65100;
+    font-size: 14px;
+}
+
+.filters-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    flex-wrap: wrap;
+}
+
+.filter-item select,
+.filter-item input {
+    min-width: 120px;
+    flex: 1;
+    max-width: 200px;
+}
+
+.filter-item .remove-filter {
+    padding: 5px 10px;
+    font-size: 16px;
+    line-height: 1;
+    min-width: auto;
+    flex: none;
+}
+
+/* Selection controls */
+.selection-controls {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.selection-info {
+    padding: 8px 15px;
+    background: #f0f8ff;
+    border: 1px solid #b3d9ff;
+    border-radius: 4px;
+    font-weight: 500;
+    color: #003d7a;
+    font-size: 14px;
+}
+
+.selection-instructions {
+    margin-top: 10px;
+    padding: 10px;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 4px;
+    color: #856404;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* 列控制按钮 */
+.column-controls {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+/* 列选择器样式 */
+.column-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.column-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.column-item:hover {
+    background: #f0f0f0;
+}
+
+.column-item input[type="checkbox"] {
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+.column-item label {
+    cursor: pointer;
+    user-select: none;
+    flex: 1;
+    margin: 0;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* 表格样式 */
+.table-container {
+    max-height: 400px;
+    overflow: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.preview-table th,
+.preview-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    position: relative;
+}
+
+.preview-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.preview-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* Cell selection styles for drag selection */
+.selectable-cell {
+    cursor: cell;
+    transition: background-color 0.1s ease;
+}
+
+.cell-selected {
+    background-color: #e3f2fd !important;
+    border: 2px solid #2196f3 !important;
+    position: relative;
+}
+
+.preview-table th.cell-selected {
+    background-color: #bbdefb !important;
+}
+
+.selectable-cell:hover {
+    background-color: #f5f5f5;
+}
+
+/* Text selection enabled by default for copying cell values */
+
+/* Legacy column selection styles */
+.column-checkbox {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.column-header {
+    padding-right: 30px;
+}
+
+.column-hidden {
+    display: none;
+}
+
+/* 输出区域样式 */
+.output-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.output-panel h4 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.output-controls {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.markdown-source {
+    width: 100%;
+    height: 300px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.markdown-preview {
+    height: 300px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    overflow-y: auto;
+}
+
+.markdown-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+.markdown-preview table th,
+.markdown-preview table td {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.markdown-preview table th {
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+.markdown-preview table tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* 控制按钮区域 */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* 底部样式 */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    color: #7f8c8d;
+}
+
+/* 消息提示 */
+.message-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 5px;
+    color: white;
+    font-weight: 500;
+    z-index: 1000;
+    max-width: 300px;
+    word-wrap: break-word;
+}
+
+.message-success {
+    background: #27ae60;
+}
+
+.message-error {
+    background: #e74c3c;
+}
+
+.message-info {
+    background: #3498db;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .output-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .column-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .column-selector {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filter-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-item select,
+    .filter-item input {
+        min-width: 100%;
+        max-width: none;
+        margin-bottom: 5px;
+    }
+    
+    .output-controls {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .upload-area {
+        padding: 40px 15px;
+    }
+    
+    .upload-icon {
+        font-size: 3em;
+    }
+    
+    section {
+        padding: 15px;
+    }
+    
+    .preview-table th,
+    .preview-table td {
+        padding: 8px;
+        font-size: 14px;
+    }
+    
+    .markdown-source,
+    .markdown-preview {
+        height: 250px;
+    }
+}

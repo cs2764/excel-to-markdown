@@ -1,0 +1,105 @@
+Deployment Guide | 部署指南
+============================
+
+English | 中文
+
+This is a pure frontend application that requires no server setup. You can deploy it in multiple ways.
+这是一个纯前端应用程序，无需服务器设置。您可以通过多种方式部署它。
+
+1. LOCAL DEPLOYMENT | 本地部署
+--------------------------------
+Simply open the index.html file in any modern web browser:
+只需在任何现代网页浏览器中打开index.html文件：
+
+- Double-click index.html file | 双击index.html文件
+- Or right-click and select "Open with" > Your preferred browser | 或右键单击选择"打开方式" > 您首选的浏览器
+- File path will be: file:///path/to/excel-to-markdown/index.html | 文件路径将是：file:///path/to/excel-to-markdown/index.html
+
+2. GITHUB PAGES DEPLOYMENT | GITHUB PAGES 部署
+---------------------------------------------
+Free static hosting on GitHub:
+GitHub上的免费静态托管：
+
+Steps | 步骤:
+1. Push your code to a GitHub repository | 将代码推送到GitHub仓库
+2. Go to repository Settings > Pages | 前往仓库设置 > Pages
+3. Select source: "Deploy from a branch" | 选择源："从分支部署"
+4. Choose branch: "main" and folder: "/ (root)" | 选择分支："main"和文件夹："/ (root)"
+5. Click Save | 点击保存
+6. Your site will be available at: https://username.github.io/repository-name | 您的网站将在以下地址可用：https://username.github.io/repository-name
+
+3. VERCEL DEPLOYMENT | VERCEL 部署
+---------------------------------
+Modern deployment platform with automatic builds:
+具有自动构建的现代部署平台：
+
+Steps | 步骤:
+1. Go to https://vercel.com | 访问 https://vercel.com
+2. Sign up/Login with GitHub | 使用GitHub注册/登录
+3. Click "New Project" | 点击"新项目"
+4. Import your GitHub repository | 导入您的GitHub仓库
+5. Leave all settings as default (it will auto-detect static site) | 保持所有设置为默认值（它将自动检测静态站点）
+6. Click "Deploy" | 点击"部署"
+7. Your site will be live with a custom URL | 您的网站将使用自定义URL上线
+
+4. NETLIFY DEPLOYMENT | NETLIFY 部署
+----------------------------------
+Another excellent static hosting service:
+另一个出色的静态托管服务：
+
+Method 1 - Drag and Drop | 方法1 - 拖放:
+1. Go to https://netlify.com | 访问 https://netlify.com
+2. Sign up for free account | 注册免费帐户
+3. Drag the entire project folder to the deployment area | 将整个项目文件夹拖到部署区域
+4. Site will be deployed instantly | 网站将立即部署
+
+Method 2 - GitHub Integration | 方法2 - GitHub集成:
+1. Connect your GitHub account | 连接您的GitHub帐户
+2. Select your repository | 选择您的仓库
+3. Deploy settings: leave as default | 部署设置：保持默认值
+4. Click "Deploy site" | 点击"部署网站"
+
+5. OTHER STATIC HOSTING SERVICES | 其他静态托管服务
+-------------------------------------------------
+You can also deploy to | 您还可以部署到:
+- Firebase Hosting | Firebase托管
+- AWS S3 Static Website | AWS S3静态网站
+- Cloudflare Pages | Cloudflare Pages
+- Surge.sh | Surge.sh
+- Any web server (Apache, Nginx, etc.) | 任何网络服务器（Apache、Nginx等）
+
+REQUIREMENTS | 要求
+------------------
+- Any modern web browser with JavaScript enabled | 任何启用JavaScript的现代网络浏览器
+- No server-side processing required | 无需服务器端处理
+- All processing happens in the browser | 所有处理都在浏览器中进行
+- No database or backend needed | 无需数据库或后端
+
+BROWSER SUPPORT | 浏览器支持
+---------------------------
+- Chrome 60+ (recommended) | Chrome 60+（推荐）
+- Firefox 55+ | Firefox 55+
+- Safari 12+ | Safari 12+
+- Edge 79+ | Edge 79+
+
+PERFORMANCE NOTES | 性能说明
+---------------------------
+- Application runs entirely client-side | 应用程序完全在客户端运行
+- File processing is done locally in browser | 文件处理在浏览器本地完成
+- No data is sent to external servers | 不向外部服务器发送数据
+- Works offline after initial page load | 初始页面加载后可离线工作
+- Recommended maximum file size: 10MB | 推荐最大文件大小：10MB
+
+TROUBLESHOOTING | 故障排除
+-------------------------
+If the application doesn't work | 如果应用程序无法工作:
+1. Ensure JavaScript is enabled in your browser | 确保在浏览器中启用了JavaScript
+2. Try a different browser | 尝试不同的浏览器
+3. Check browser console for errors (F12) | 检查浏览器控制台是否有错误（F12）
+4. Make sure all files are in the same directory | 确保所有文件都在同一目录中
+5. Verify file permissions if running locally | 如果在本地运行，请验证文件权限
+
+For local file:// protocol issues | 对于本地file://协议问题:
+- Some browsers restrict local file access | 某些浏览器限制本地文件访问
+- Use a local web server instead (Python: python -m http.server) | 改用本地Web服务器（Python：python -m http.server）
+- Or deploy to any of the cloud services mentioned above | 或部署到上述任何云服务
